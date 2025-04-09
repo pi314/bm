@@ -166,8 +166,10 @@ def main():
                 print(place.title)
             elif args.output == 'url':
                 print(place.url)
+            elif args.output == 'tags':
+                print(','.join(place.tags))
             else:
-                print(args.output.format(title=place.title, url=place.url, tags=place.tags, place=place, obj=place))
+                print(args.output.format(title=place.title, url=place.url, tags=','.join(place.tags), place=place, obj=place))
 
 
 if __name__ == '__main__':
