@@ -25,6 +25,7 @@ def main():
     parser = argparse.ArgumentParser(description='Firefox bookmark parser')
     parser.add_argument('-o', '--output', default='title')
     parser.add_argument('--obj', action='store_true')
+    parser.add_argument('--sort', choices=['title', 'url', 'dir'], default='title')
     parser.add_argument('filters', nargs='*')
     args = parser.parse_intermixed_args()
 
@@ -156,7 +157,7 @@ def main():
 
         return True
 
-    for place in places.values():
+    for place in sorted(places.values(), key=lambda x: getattr(x, args.sort).lower()):
         if filter_place(place):
             if args.obj:
                 print(place)
