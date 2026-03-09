@@ -4,7 +4,7 @@ import argparse
 import sys
 import sqlite3
 
-from os.path import expanduser
+from os.path import expanduser, exists
 
 
 FIREFOX_DB_FILE_PATH = expanduser('~/Library/Application Support/Firefox/Profiles/b3apex8x.default-release/places.sqlite')
@@ -28,6 +28,10 @@ def main():
     parser.add_argument('--sort', choices=['title', 'url', 'dir'], default='title')
     parser.add_argument('filters', nargs='*')
     args = parser.parse_intermixed_args()
+
+    if not exists(FIREFOX_DB_FILE_PATH):
+        print(FIREFOX_DB_FILE_PATH, 'does not exist')
+        sys.exit(1)
 
     filters = {
             'title': [],
