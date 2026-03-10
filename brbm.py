@@ -59,7 +59,7 @@ def main():
             if name:
                 profile_names[name] = d
 
-            if name != args.profile:
+            if name.lower() != args.profile.lower():
                 continue
 
             profile_folder = d.name
