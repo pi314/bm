@@ -28,9 +28,9 @@ class BookmarkEntry:
 def main():
     parser = argparse.ArgumentParser(description='Firefox bookmark parser')
     parser.add_argument('-o', '--output', default='title')
-    parser.add_argument('--obj', action='store_true')
     parser.add_argument('--sort', choices=['title', 'url', 'dir'], default='title')
     parser.add_argument('--profile', nargs='?')
+    parser.add_argument('--which', action='store_true')
     parser.add_argument('filters', nargs='*')
     args = parser.parse_intermixed_args()
 
@@ -76,6 +76,10 @@ def main():
     if not bookmark_fpath.exists():
         print(bookmark_fpath, 'does not exist')
         sys.exit(1)
+
+    if args.which:
+        print(bookmark_fpath)
+        sys.exit(0)
 
     # Read bookmark file under the profile
     pickle_fpath = CACHE_DIR / profile_folder
@@ -182,9 +186,7 @@ def main():
 
     for bookmark_entry in sorted(bookmarks.values(), key=lambda x: getattr(x, args.sort).lower()):
         if filter_entry(bookmark_entry):
-            if args.obj:
-                print(bookmark_entry)
-            elif args.output in ('bookmark_entry', 'obj'):
+            if args.output in ('bookmark_entry', 'obj'):
                 print(bookmark_entry)
             elif args.output == 'tags':
                 print(','.join(bookmark_entry.tags))
