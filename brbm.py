@@ -197,6 +197,7 @@ def main():
                     title=bookmark_entry.title,
                     url=bookmark_entry.url,
                     tags=','.join(bookmark_entry.tags),
+                    dir=bookmark_entry.dir,
                     bookmark_entry=bookmark_entry,
                     obj=bookmark_entry))
 
